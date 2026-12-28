@@ -25,6 +25,9 @@ DataStream API를 Flink 2.x runtime에서 검증하기 위해 runtime과 provide
 `2.1.2`로 맞췄습니다. Maven enforcer는 build JDK를 Java 17로 제한해 local/CI/runtime
 차이를 줄입니다. 기존 Flink 1.x workload의 migration 가능성을 뜻하지는 않습니다.
 
+`flink-job/Dockerfile`의 Maven build image도 같은 이유로 `eclipse-temurin-17` 계열을 유지해야
+합니다. 다른 JDK image로 올리면 enforcer가 image build를 중단합니다.
+
 ## 커넥터 참고 사항
 
 Kafka connector는 `4.0.1-2.0`으로 고정합니다. Connector suffix와 Flink minor가 항상
